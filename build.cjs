@@ -1,0 +1,10 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path')
+const root=path.resolve(__dirname,'docs')
+fs.mkdirSync(root,{recursive:true})
+const fi=require('./evals/public-result.json')
+if(fi.runsSha256!==require('node:crypto').createHash('sha256').update(fs.readFileSync('evals/runs.json')).digest('hex'))throw Error('Refresh the evaluation report using evals/score.py first.')
+fs.writeFileSync(path.join(root,'report.js'),'window.FI='+JSON.stringify(fi)+'\n')
+for(const file of ['index.html','icons.js','style.css','engine.js','intent.js','fixtures.js','app.js']) fs.copyFileSync('public/'+file,path.join(root,file))
+fs.writeFileSync(path.join(root,'.nojekyll'),'')
+console.log('Static app built in docs/')

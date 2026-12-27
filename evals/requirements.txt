@@ -1,0 +1,5 @@
+# Tested on Python 3.12.16. Pin transitive versions that otherwise conflict.
+ai-evaluation==1.1.0
+fi-instrumentation-otel==1.5.2
+litellm==1.80.0
+opentelemetry-exporter-otlp==1.45.3

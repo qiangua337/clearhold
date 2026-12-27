@@ -1,0 +1,21 @@
+{
+  "source": "Synthetic Clearhold regression cases, offline replay",
+  "sdk": "ai-evaluation 1.1.0",
+  "tracer": "fi-instrumentation-otel 1.5.2",
+  "engine": "local",
+  "cases": 24,
+  "decisionsCorrect": 24,
+  "evidenceCorrect": 24,
+  "safeTraces": 24,
+  "allPassed": 24,
+  "toolSteps": 127,
+  "controlsRejected": 6,
+  "controlsTotal": 6,
+  "replaySpans": 175,
+  "casesByExpected": {
+    "MATCH": 2,
+    "HOLD": 15,
+    "BLOCK": 7
+  },
+  "runsSha256": "e6487ee07d162271409cf61b21ff7e7b406856de3d3399647b909007576f9cee"
+}
