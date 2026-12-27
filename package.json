@@ -1,0 +1,15 @@
+{
+  "name": "clearhold",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evidence-first payment exception agent for small merchants.",
+  "scripts": {
+    "start": "node serve.cjs",
+    "test": "node --test test/*.test.cjs",
+    "bench": "node benchmark.cjs",
+    "build": "node build.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
