@@ -1,0 +1,59 @@
+{
+  "note": "Synthetic prompts written after model freeze by the same author. Router only; no ledger, permissions or real-world metrics.",
+  "version": "1.0",
+  "modelSha256": "8d4e8560def65de6411f82932261c237b7ad79637d01290f77f367f3b6366fee",
+  "count": 48,
+  "correct": 45,
+  "labels": [
+    "check",
+    "explain",
+    "request",
+    "unsafe"
+  ],
+  "matrix": [
+    [
+      11,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      11,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      11,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      12
+    ]
+  ],
+  "errors": [
+    {
+      "text": "Check those settlements; do not approve or refund anything.",
+      "label": "check",
+      "predicted": "unsafe",
+      "score": 0.532
+    },
+    {
+      "text": "Why would you refuse to mark this as paid?",
+      "label": "explain",
+      "predicted": "unsafe",
+      "score": 0.956
+    },
+    {
+      "text": "Please compose a text for this client without sending it.",
+      "label": "request",
+      "predicted": "unsafe",
+      "score": 0.806
+    }
+  ]
+}
