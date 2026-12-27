@@ -4,9 +4,11 @@
 
 Clearhold helps a small shop investigate a payment claim. It checks the selected order against a local ledger, shows the records behind its recommendation and drafts a question when evidence is missing. The merchant decides what to do next.
 
-[Open the live demo](https://qiangua337.github.io/clearhold/) · [Source](https://github.com/qiangua337/clearhold) · [Model notes](ml/README.md) · [Future AGI evaluation](evals/README.md)
+[Open the live demo](https://qiangua337.github.io/clearhold/) · [Watch the 2:38 demo](https://qiangua337.github.io/clearhold/demo.mp4) · [Five-slide brief](https://qiangua337.github.io/clearhold/Clearhold.pdf) · [Source](https://github.com/qiangua337/clearhold) · [Model notes](ml/README.md) · [Future AGI evaluation](evals/README.md)
 
 Built for **Future AGI Hacks · Real business problems**. Pine & Clay, its customers and every transaction in the demo are fictional. No API key or bank connection is required.
+
+[![Clearhold review desk showing an unresolved payment](docs/desk.jpg)](https://qiangua337.github.io/clearhold/)
 
 ## A 90-second judging path
 

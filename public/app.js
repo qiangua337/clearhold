@@ -36,7 +36,7 @@ function desk(){
  const o=db.orders.find(o=>o.id===sel),r=current
  const update=!custom&&sel==='O-1042'&&!db.payments[0].ref&&r.decision==='HOLD'
  const pay=r.linked.length?r.linked:r.candidate,isMatch=r.decision==='MATCH'
- return `<div class="headline"><div><h1>Payment review</h1><p>Check the evidence before you fulfill an order.</p></div><div class="actions">${btn('reset','Reset demo','RotateCcw','plain')}${btn('import','Import CSV','FileUp')}</div></div>
+ return `<div class="headline"><div><h1>Payment review</h1><p>Check the evidence before you fulfill an order.</p></div><div class="actions">${btn('film','Watch demo','Play','plain')}${btn('reset','Reset demo','RotateCcw','plain')}${btn('import','Import CSV','FileUp')}</div></div>
  <div class="grid"><section class="panel queue"><div class="title"><h3>Orders</h3><span class="count">${db.orders.length}</span></div>
  <label class="search">${I.Search}<input id="find" placeholder="Find an order" aria-label="Find an order" value="${safe(filter)}"></label><div id="orders"></div></section>
  <div class="mid"><section class="panel focus"><div class="row">${cap(`Case &nbsp; / &nbsp; ${sel}`)}${badge(r.decision)}</div>
@@ -98,6 +98,7 @@ document.addEventListener('click',e=>{
  case 'reset':if(custom||logs.some(x=>x.record))show('Reset session?',`<p>This clears the current ledger and notes. Save the activity log first if needed.</p><div class="actions">${btn('logfile','Export activity')}${btn('clear','Reset demo','','primary')}</div>`);else reset();break
  case 'clear':modal.close();reset();break
  case 'import':show('Import a ledger',`<p>Use de-identified sample data. Load a CSV with up to 250 orders and 250 payments. Use integer cents and the template columns. No upload.</p>${btn('template','Download template','Download')}<p>A successful import replaces the current session, including review notes.</p><form id="load"><input type="file" required accept=".csv,text/csv"><p id="error"></p><button class="primary">Open ledger</button></form>`);break
+ case 'film':show('Clearhold · 2 min 38 sec','<video controls playsinline preload="metadata" aria-label="Demonstration with embedded English subtitles" src="demo.mp4"></video><p>English narration and on-screen captions · Synthetic records</p><div class="actions"><a href="demo.mp4" target="_blank" rel="noopener">Open video</a><a href="captions.srt" download>Download captions</a></div>');break
  case 'template':file('clearhold-sample.csv',M.csv(M.sample()));break
  case 'review':show('Human review',`<p>${sel} · ${current.decision}. Your approval saves a note in this tab only. It cannot change payment or fulfillment status.</p><form id="review"><label>Reviewer initials<input required maxlength="48"></label><label>Review note<textarea required maxlength="320" rows="4"></textarea></label><button class="primary">Approve local note</button></form>`);break
  case 'ref':show('Record '+id,[...db.orders,...db.payments].filter(x=>x.id===id).map(x=>Object.entries(x).map(([k,v])=>`<p class="row"><b>${k}</b><span>${safe(v===''?'—':v)}</span></p>`).join('')).join('<hr>'));break
@@ -108,6 +109,7 @@ document.addEventListener('click',e=>{
  case 'model':show('Intent model',`<p>A local character n-gram classifier selects one of four routes. Policy checks still govern every decision.</p><h2>45 / 48</h2><p>Correct on a separate developer-written synthetic probe set. Three benign prompts triggered a refusal. This small diagnostic does not estimate production accuracy.</p><a href="${repo}/tree/main/ml" target="_blank" rel="noopener">View model and errors ${I.ArrowUpRight}</a>`);break
  }
 })
+modal.addEventListener('close',()=>modal.replaceChildren())
 document.addEventListener('input',e=>{if(e.target.id==='find'){filter=e.target.value;queue()}})
 document.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target

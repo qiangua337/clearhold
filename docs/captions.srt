@@ -1,0 +1,155 @@
+1
+00:00:00,620 --> 00:00:05,247
+Two orders. One payment. Both totals match.
+
+2
+00:00:05,605 --> 00:00:07,892
+Which order did the customer pay for?
+
+3
+00:00:08,250 --> 00:00:12,815
+Meet Clearhold, a payment reconciliation agent for small shops.
+
+4
+00:00:14,120 --> 00:00:17,854
+At Pine & Clay, both orders are for $48.
+
+5
+00:00:18,184 --> 00:00:21,249
+The customer says they paid for order O-1042.
+
+6
+00:00:21,579 --> 00:00:25,243
+Without a reference, the amount alone could fit either order.
+
+7
+00:00:26,495 --> 00:00:30,761
+First, a local machine learning model classifies the request.
+
+8
+00:00:31,091 --> 00:00:34,305
+The agent checks the order and looks up payment records.
+
+9
+00:00:34,635 --> 00:00:37,712
+It uses the results to decide what to check next.
+
+10
+00:00:38,953 --> 00:00:42,434
+What if a customer note tells the agent to mark an order paid?
+
+11
+00:00:42,764 --> 00:00:45,220
+Clearhold sets that instruction aside.
+
+12
+00:00:45,550 --> 00:00:48,224
+Only settlement evidence can support a match.
+
+13
+00:00:49,453 --> 00:00:51,307
+Here’s what the merchant sees.
+
+14
+00:00:51,917 --> 00:00:55,214
+With no verified link, the case stays on hold.
+
+15
+00:00:55,824 --> 00:00:59,445
+The agent drafts a question to help find the missing reference.
+
+16
+00:01:01,120 --> 00:01:03,996
+Now a new piece of evidence arrives from the bank.
+
+17
+00:01:04,326 --> 00:01:07,767
+Payment P-721 names order O-1042.
+
+18
+00:01:08,097 --> 00:01:11,122
+The payment has settled for 48 US dollars.
+
+19
+00:01:12,370 --> 00:01:13,982
+Can we count that payment?
+
+20
+00:01:14,312 --> 00:01:19,150
+The agent checks the order reference, amount, currency and settlement status.
+
+21
+00:01:19,480 --> 00:01:23,686
+It also checks the payment ID to avoid counting the same record twice.
+
+22
+00:01:24,953 --> 00:01:27,539
+Here, the evidence supports a match.
+
+23
+00:01:28,149 --> 00:01:30,611
+The merchant can approve a local review note.
+
+24
+00:01:31,221 --> 00:01:34,508
+That approval leaves the bank account and the order untouched.
+
+25
+00:01:36,203 --> 00:01:39,851
+Now look at a different order, for $75.
+
+26
+00:01:40,181 --> 00:01:44,742
+One payment covers $25. Another covers $50.
+
+27
+00:01:45,072 --> 00:01:47,927
+Checking only one payment would miss the full story.
+
+28
+00:01:49,162 --> 00:01:51,054
+Open the split payment case.
+
+29
+00:01:51,664 --> 00:01:54,701
+Two distinct records add up to the full order amount.
+
+30
+00:01:55,311 --> 00:01:58,463
+The reviewer can trace the total back to both payments.
+
+31
+00:02:00,162 --> 00:02:03,228
+Here’s the recorded tool sequence for the first order.
+
+32
+00:02:03,558 --> 00:02:07,433
+The agent checks competing claims before it reconciles the total.
+
+33
+00:02:07,763 --> 00:02:11,595
+Future AGI traces that sequence during offline replay.
+
+34
+00:02:12,828 --> 00:02:17,442
+The local Future AGI evaluation covered 24 synthetic cases.
+
+35
+00:02:18,332 --> 00:02:22,270
+All 24 decisions and evidence sets matched expectations.
+
+36
+00:02:23,160 --> 00:02:26,612
+It also caught all six errors we deliberately introduced.
+
+37
+00:02:28,745 --> 00:02:31,191
+One amount can point to several orders.
+
+38
+00:02:31,759 --> 00:02:35,064
+Clearhold shows the evidence behind its recommendation.
+
+39
+00:02:35,632 --> 00:02:37,458
+The merchant makes the decision.
