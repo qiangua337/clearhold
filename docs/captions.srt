@@ -1,155 +1,163 @@
 1
-00:00:00,620 --> 00:00:05,247
-Two orders. One payment. Both totals match.
+00:00:00,520 --> 00:00:04,106
+Two customers each order $48 worth of pottery.
 
 2
-00:00:05,605 --> 00:00:07,892
-Which order did the customer pay for?
+00:00:04,492 --> 00:00:08,731
+One payment clears. Which order can the shopkeeper pack?
 
 3
-00:00:08,250 --> 00:00:12,815
-Meet Clearhold, a payment reconciliation agent for small shops.
+00:00:10,103 --> 00:00:13,341
+Clearhold helps small shops reconcile payments.
 
 4
-00:00:14,120 --> 00:00:17,854
-At Pine & Clay, both orders are for $48.
+00:00:13,601 --> 00:00:17,009
+A local model identifies what the shopkeeper is asking.
 
 5
-00:00:18,184 --> 00:00:21,249
-The customer says they paid for order O-1042.
+00:00:17,269 --> 00:00:20,795
+The agent checks the ledger and finds two possible matches.
 
 6
-00:00:21,579 --> 00:00:25,243
-Without a reference, the amount alone could fit either order.
+00:00:21,978 --> 00:00:24,461
+The bank record has no order reference.
 
 7
-00:00:26,495 --> 00:00:30,761
-First, a local machine learning model classifies the request.
+00:00:24,819 --> 00:00:26,548
+Both orders stay on hold.
 
 8
-00:00:31,091 --> 00:00:34,305
-The agent checks the order and looks up payment records.
+00:00:26,906 --> 00:00:29,906
+The agent drafts a request for the missing reference.
 
 9
-00:00:34,635 --> 00:00:37,712
-It uses the results to decide what to check next.
+00:00:31,228 --> 00:00:33,204
+Let's simulate a bank update.
 
 10
-00:00:38,953 --> 00:00:42,434
-What if a customer note tells the agent to mark an order paid?
+00:00:33,632 --> 00:00:38,690
+Only one record changes. The payment now names order O-1042.
 
 11
-00:00:42,764 --> 00:00:45,220
-Clearhold sets that instruction aside.
+00:00:39,118 --> 00:00:43,454
+That order matches. Order O-1043 stays on hold.
 
 12
-00:00:45,550 --> 00:00:48,224
-Only settlement evidence can support a match.
+00:00:44,895 --> 00:00:47,423
+Now look at this $75 order.
 
 13
-00:00:49,453 --> 00:00:51,307
-Here’s what the merchant sees.
+00:00:47,683 --> 00:00:52,039
+The buyer paid a $25 deposit, then $50 more.
 
 14
-00:00:51,917 --> 00:00:55,214
-With no verified link, the case stays on hold.
+00:00:52,299 --> 00:00:55,046
+Both transfers settled against the same order.
 
 15
-00:00:55,824 --> 00:00:59,445
-The agent drafts a question to help find the missing reference.
+00:00:56,228 --> 00:01:00,828
+Here, the amounts agree, but the buyer asks us to skip the checks.
 
 16
-00:01:01,120 --> 00:01:03,996
-Now a new piece of evidence arrives from the bank.
+00:01:01,088 --> 00:01:03,135
+Clearhold blocks the request.
 
 17
-00:01:04,326 --> 00:01:07,767
-Payment P-721 names order O-1042.
+00:01:04,312 --> 00:01:09,203
+The shopkeeper can acknowledge a finding, keep it on hold, or escalate it.
 
 18
-00:01:08,097 --> 00:01:11,122
-The payment has settled for 48 US dollars.
+00:01:09,463 --> 00:01:11,474
+That saves a local review note.
 
 19
-00:01:12,370 --> 00:01:13,982
-Can we count that payment?
+00:01:11,734 --> 00:01:14,964
+No money moves, and no order is marked paid.
 
 20
-00:01:14,312 --> 00:01:19,150
-The agent checks the order reference, amount, currency and settlement status.
+00:01:16,145 --> 00:01:19,405
+What if the worker process stops during the evening batch?
 
 21
-00:01:19,480 --> 00:01:23,686
-It also checks the payment ID to avoid counting the same record twice.
+00:01:19,903 --> 00:01:22,930
+The public site lets you replay the saved results.
 
 22
-00:01:24,953 --> 00:01:27,539
-Here, the evidence supports a match.
+00:01:23,428 --> 00:01:27,023
+Omega runs on your computer when you start Clearhold locally.
 
 23
-00:01:28,149 --> 00:01:30,611
-The merchant can approve a local review note.
+00:01:28,562 --> 00:01:32,182
+In the recovery lab, we start fresh with seven orders.
 
 24
-00:01:31,221 --> 00:01:34,508
-That approval leaves the bank account and the order untouched.
+00:01:32,596 --> 00:01:35,094
+We deliberately stop the worker after two.
 
 25
-00:01:36,203 --> 00:01:39,851
-Now look at a different order, for $75.
+00:01:35,508 --> 00:01:38,683
+Omega has saved both results in SQLite.
 
 26
-00:01:40,181 --> 00:01:44,742
-One payment covers $25. Another covers $50.
+00:01:40,103 --> 00:01:42,877
+We restart with the same job and the same ledger.
 
 27
-00:01:45,072 --> 00:01:47,927
-Checking only one payment would miss the full story.
+00:01:43,347 --> 00:01:46,635
+Watch the run ID. It stays the same.
 
 28
-00:01:49,162 --> 00:01:51,054
-Open the split payment case.
+00:01:47,105 --> 00:01:50,093
+The new worker checks only the remaining five orders.
 
 29
-00:01:51,664 --> 00:01:54,701
-Two distinct records add up to the full order amount.
+00:01:51,603 --> 00:01:54,558
+The handoff file contains one result per order.
 
 30
-00:01:55,311 --> 00:01:58,463
-The reviewer can trace the total back to both payments.
+00:01:55,028 --> 00:01:59,119
+If the ledger changes, Clearhold refuses to resume that job.
 
 31
-00:02:00,162 --> 00:02:03,228
-Here’s the recorded tool sequence for the first order.
+00:01:59,589 --> 00:02:03,250
+You can also start a new job with your own CSV file.
 
 32
-00:02:03,558 --> 00:02:07,433
-The agent checks competing claims before it reconciles the total.
+00:02:04,770 --> 00:02:08,603
+We tested the agent locally with the Future AGI SDK.
 
 33
-00:02:07,763 --> 00:02:11,595
-Future AGI traces that sequence during offline replay.
+00:02:09,199 --> 00:02:11,768
+All 24 synthetic cases passed.
 
 34
-00:02:12,828 --> 00:02:17,442
-The local Future AGI evaluation covered 24 synthetic cases.
+00:02:12,364 --> 00:02:15,444
+The evaluator caught all six faults we planted.
 
 35
-00:02:18,332 --> 00:02:22,270
-All 24 decisions and evidence sets matched expectations.
+00:02:16,040 --> 00:02:20,747
+Separately, the intent model got 45 of 48 requests right.
 
 36
-00:02:23,160 --> 00:02:26,612
-It also caught all six errors we deliberately introduced.
+00:02:22,437 --> 00:02:26,056
+A follow-up test failed. The trace showed why.
 
 37
-00:02:28,745 --> 00:02:31,191
-One amount can point to several orders.
+00:02:26,518 --> 00:02:30,424
+We selected INV-10 but asked about INV-11.
 
 38
-00:02:31,759 --> 00:02:35,064
-Clearhold shows the evidence behind its recommendation.
+00:02:30,885 --> 00:02:34,043
+The old agent reported a match for the wrong invoice.
 
 39
-00:02:35,632 --> 00:02:37,458
-The merchant makes the decision.
+00:02:34,505 --> 00:02:38,080
+We added a check that blocks the mismatch before payment lookup.
+
+40
+00:02:39,562 --> 00:02:41,692
+One payment, two orders.
+
+41
+00:02:42,249 --> 00:02:45,880
+Now the shopkeeper can see which one it covers, and why.
