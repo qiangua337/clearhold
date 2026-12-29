@@ -1,15 +1,20 @@
 {
   "name": "clearhold",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Evidence-first payment exception agent for small merchants.",
   "scripts": {
     "start": "node serve.cjs",
-    "test": "node --test test/*.test.cjs",
+    "test": "node --test test/*.test.cjs omega/*.test.mjs judge/*.test.cjs",
+    "drill": "node drill.cjs",
+    "batch": "node omega/cli.mjs",
     "bench": "node benchmark.cjs",
     "build": "node build.cjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.16.0"
   }
 }

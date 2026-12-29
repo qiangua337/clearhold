@@ -8,3 +8,7 @@ __pycache__/
 *.pem
 *.log
 .DS_Store
+.clearhold/
+*.sqlite*
+*.db
+*.journal
