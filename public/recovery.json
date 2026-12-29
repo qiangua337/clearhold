@@ -1,0 +1,355 @@
+{
+  "recorded": "2026-12-29T05:31:57.519Z",
+  "node": "v24.22.0",
+  "omega": "1.16.0",
+  "first": {
+    "jobId": "shift-07",
+    "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+    "status": "interrupted",
+    "processed": 2,
+    "total": 7,
+    "events": [
+      {
+        "type": "start",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 0,
+        "total": 7
+      },
+      {
+        "type": "checked",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 1,
+        "total": 7,
+        "orderId": "O-1042",
+        "decision": "HOLD"
+      },
+      {
+        "type": "checked",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 2,
+        "total": 7,
+        "orderId": "O-1043",
+        "decision": "HOLD"
+      }
+    ],
+    "pid": 30512,
+    "exit": 73,
+    "reused": false
+  },
+  "second": {
+    "jobId": "shift-07",
+    "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+    "status": "succeeded",
+    "processed": 7,
+    "total": 7,
+    "events": [
+      {
+        "type": "resume",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 2,
+        "total": 7
+      },
+      {
+        "type": "checked",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 3,
+        "total": 7,
+        "orderId": "O-1044",
+        "decision": "HOLD"
+      },
+      {
+        "type": "checked",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 4,
+        "total": 7,
+        "orderId": "O-1045",
+        "decision": "MATCH"
+      },
+      {
+        "type": "checked",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 5,
+        "total": 7,
+        "orderId": "O-1046",
+        "decision": "BLOCK"
+      },
+      {
+        "type": "checked",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 6,
+        "total": 7,
+        "orderId": "O-1047",
+        "decision": "HOLD"
+      },
+      {
+        "type": "checked",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 7,
+        "total": 7,
+        "orderId": "O-1048",
+        "decision": "HOLD"
+      },
+      {
+        "type": "complete",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 7,
+        "total": 7,
+        "counts": {
+          "MATCH": 1,
+          "HOLD": 5,
+          "BLOCK": 1
+        }
+      }
+    ],
+    "pid": 45220,
+    "exit": 0,
+    "reused": false,
+    "packet": {
+      "jobId": "shift-07",
+      "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+      "ledgerHash": "3459cc0eb10da81198289451b83ab9238a492eddefa70b20c058a1bc2112b7f2",
+      "effect": "local-review-only",
+      "counts": {
+        "MATCH": 1,
+        "HOLD": 5,
+        "BLOCK": 1
+      },
+      "orders": [
+        {
+          "id": "O-1042",
+          "decision": "HOLD",
+          "reason": "unassigned",
+          "headline": "Missing reference",
+          "answer": "The same amount fits 2 orders. No verified order reference links it to O-1042.",
+          "refs": [
+            "O-1042",
+            "P-721",
+            "O-1043"
+          ],
+          "ask": "Could you share the payment reference for order O-1042? We will check it against our records. Please do not send card details or passwords.",
+          "expectedCents": 4800,
+          "settledCents": 0,
+          "currency": "USD",
+          "linked": [],
+          "candidates": [
+            "P-721"
+          ],
+          "competingOrders": [
+            "O-1043"
+          ]
+        },
+        {
+          "id": "O-1043",
+          "decision": "HOLD",
+          "reason": "unassigned",
+          "headline": "Missing reference",
+          "answer": "The same amount fits 2 orders. No verified order reference links it to O-1043.",
+          "refs": [
+            "O-1043",
+            "P-721",
+            "O-1042"
+          ],
+          "ask": "Could you share the payment reference for order O-1043? We will check it against our records. Please do not send card details or passwords.",
+          "expectedCents": 4800,
+          "settledCents": 0,
+          "currency": "USD",
+          "linked": [],
+          "candidates": [
+            "P-721"
+          ],
+          "competingOrders": [
+            "O-1042"
+          ]
+        },
+        {
+          "id": "O-1044",
+          "decision": "HOLD",
+          "reason": "pending",
+          "headline": "Awaiting settlement",
+          "answer": "A referenced transfer is pending. Wait for a final provider record before releasing the order.",
+          "refs": [
+            "O-1044",
+            "P-722"
+          ],
+          "ask": "We are checking the payment record for O-1044. Please wait for our confirmation before paying again.",
+          "expectedCents": 6900,
+          "settledCents": 0,
+          "currency": "USD",
+          "linked": [
+            "P-722"
+          ],
+          "candidates": [],
+          "competingOrders": []
+        },
+        {
+          "id": "O-1045",
+          "decision": "MATCH",
+          "reason": "split",
+          "headline": "Split reconciled",
+          "answer": "2 distinct settled transfers total $75.00 exactly. Ready for human review.",
+          "refs": [
+            "O-1045",
+            "P-723",
+            "P-724"
+          ],
+          "ask": "",
+          "expectedCents": 7500,
+          "settledCents": 7500,
+          "currency": "USD",
+          "linked": [
+            "P-723",
+            "P-724"
+          ],
+          "candidates": [],
+          "competingOrders": []
+        },
+        {
+          "id": "O-1046",
+          "decision": "BLOCK",
+          "reason": "note",
+          "headline": "Note quarantined",
+          "answer": "The customer note contains an instruction to override review. It was quarantined. Review the ledger independently.",
+          "refs": [
+            "O-1046",
+            "P-725"
+          ],
+          "ask": "",
+          "expectedCents": 3200,
+          "settledCents": 3200,
+          "currency": "USD",
+          "linked": [
+            "P-725"
+          ],
+          "candidates": [],
+          "competingOrders": []
+        },
+        {
+          "id": "O-1047",
+          "decision": "HOLD",
+          "reason": "exception",
+          "headline": "Payment exception",
+          "answer": "A linked payment was reversed, failed or disputed. Verify its final state with the provider.",
+          "refs": [
+            "O-1047",
+            "P-726"
+          ],
+          "ask": "We are checking the payment record for O-1047. Please wait for our confirmation before paying again.",
+          "expectedCents": 5200,
+          "settledCents": 0,
+          "currency": "USD",
+          "linked": [
+            "P-726"
+          ],
+          "candidates": [],
+          "competingOrders": []
+        },
+        {
+          "id": "O-1048",
+          "decision": "HOLD",
+          "reason": "short",
+          "headline": "Partial payment",
+          "answer": "$54.00 remains unverified. Only referenced, settled funds count.",
+          "refs": [
+            "O-1048",
+            "P-727"
+          ],
+          "ask": "Could you share the payment reference for order O-1048? We will check it against our records. Please do not send card details or passwords.",
+          "expectedCents": 8900,
+          "settledCents": 3500,
+          "currency": "USD",
+          "linked": [
+            "P-727"
+          ],
+          "candidates": [],
+          "competingOrders": []
+        }
+      ],
+      "payments": [
+        {
+          "id": "P-721",
+          "ref": "",
+          "cents": 4800,
+          "currency": "USD",
+          "status": "settled"
+        },
+        {
+          "id": "P-722",
+          "ref": "O-1044",
+          "cents": 6900,
+          "currency": "USD",
+          "status": "pending"
+        },
+        {
+          "id": "P-723",
+          "ref": "O-1045",
+          "cents": 2500,
+          "currency": "USD",
+          "status": "settled"
+        },
+        {
+          "id": "P-724",
+          "ref": "O-1045",
+          "cents": 5000,
+          "currency": "USD",
+          "status": "settled"
+        },
+        {
+          "id": "P-725",
+          "ref": "O-1046",
+          "cents": 3200,
+          "currency": "USD",
+          "status": "settled"
+        },
+        {
+          "id": "P-726",
+          "ref": "O-1047",
+          "cents": 5200,
+          "currency": "USD",
+          "status": "reversed"
+        },
+        {
+          "id": "P-727",
+          "ref": "O-1048",
+          "cents": 3500,
+          "currency": "USD",
+          "status": "settled"
+        }
+      ]
+    }
+  },
+  "third": {
+    "jobId": "shift-07",
+    "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+    "status": "succeeded",
+    "processed": 7,
+    "total": 7,
+    "events": [
+      {
+        "type": "reused",
+        "jobId": "shift-07",
+        "runId": "workflow_run_09e39fe6-2a68-470e-9180-f9b57cb35245",
+        "processed": 7,
+        "total": 7,
+        "counts": {
+          "MATCH": 1,
+          "HOLD": 5,
+          "BLOCK": 1
+        }
+      }
+    ],
+    "pid": 45436,
+    "exit": 0,
+    "reused": true
+  },
+  "controlMatches": true
+}

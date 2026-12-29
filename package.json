@@ -7,6 +7,7 @@
     "start": "node serve.cjs",
     "test": "node --test test/*.test.cjs omega/*.test.mjs judge/*.test.cjs",
     "drill": "node drill.cjs",
+    "challenge": "node judge/challenge.cjs",
     "batch": "node omega/cli.mjs",
     "bench": "node benchmark.cjs",
     "build": "node build.cjs"
