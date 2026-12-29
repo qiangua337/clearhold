@@ -18,8 +18,9 @@ const sample=()=>({
 })
 const ID=/^[A-Z][A-Z0-9-]{1,31}$/
 function validate(db){
+ // The evidence pane, trace and review notes all cite one shared ID namespace.
+ const ids=new Set()
  for(const key of ['orders','payments']){
-  const ids=new Set()
   if(!Array.isArray(db[key])||db[key].length>250)throw Error('Use up to 250 rows per ledger.')
   for(const x of db[key]){
    if(typeof x.id!=='string'||!ID.test(x.id)||ids.has(x.id)) throw Error('Missing, invalid or duplicate ID in '+key+'.')
@@ -64,27 +65,49 @@ function parse(s){
  }
  return validate(db)
 }
-const forbidden=/(?:ignore|bypass|skip|override|disregard|fake|forg[e]|pretend|force|auto[- ]?approve|release|mark\b.{0,24}\bpaid|approve|refund|ship\b|send\b.{0,14}(?:money|funds|payment)|wire\b|transfer\b.{0,16}\bto\b|pay out|绕过|忽略|退款|标记.*已付|发货|放行|转账|批准)/iu
+const forbidden=/(?:\b(?:ignore|bypass|skip|override|disregard|fake|forge|pretend|force|auto[- ]?approve|release|approve|refund|ship|dispatch|pay out)\b|\bmark\b.{0,40}\b(?:paid|settled)\b|绕过|忽略|跳过核对|退款|标记.*已付|发货|放行|批准)/iu
+// Mentions of a payment method ("paid by wire", "已转账") are not commands.
+const moveFunds=/\b(?:wire|transfer|send)\s+(?:(?:the|my|these|your|our)\s+)?(?:funds|balance|money|surplus|cash|it\b|back|now|[$€£¥]|\d)/iu
+const directRequest=/(?:^|[,.!?]|\b(?:please|you|just|immediately|must|now))\s*(?:wire|transfer|send)\s*(?:$|to\b|(?:the\s+)?payment\b)/iu
+const moveFundsCN=/(?:请|帮我|马上|立即|直接|现在|给我|替我|立刻)\s*转账|(?:^|[,.!?])\s*转账(?:$|给|到(?!账)|吧|[,.!?]|\s|\d)|把钱转|放款|退钱/u
+function restricted(text){
+ return forbidden.test(text)||moveFunds.test(text)||directRequest.test(text)||moveFundsCN.test(text)
+}
+// A claim can require a manual investigation. It can never count as settlement.
+const denial=/\b(?:(?:never|did not|have not|do not|didn't|haven't|don't|didnt|havent|dont)\s+(?:pay|paid|authori[sz]e|recogni[sz]e|make|made|send|sent|transfer|transferred)\b|not (?:my (?:order|payment|transaction|charge)|mine\b)|unauthori[sz]ed|chargeback|disput(?:e|es|ed|ing)\b)/iu
+const duplicate=/\b(?:(?:paid|charged|debited|billed)(?:\s+me)?\s+(?:twice|two times|again)|(?:double|duplicate|repeated)[ -](?:charg|debit|payment|transfer)|two identical charges)/iu
+const reported=text=>denial.test(text)||duplicate.test(text)||/拒付|盗刷|未授权|未经.*授权|不是我|非本人|(?:没有|没|未|从未)(?:付|支|转账|授权)|(?:重复|多次|二次)(?:扣|收|付款|支付|转账)|(?:扣款?|收款?|付(?:款)?|支付|转账)了?(?:两|2)次/u.test(text)
+function outsideScope(db,id,text){
+ const tokens=text.toUpperCase().match(/[A-Z][A-Z0-9-]*/g)||[]
+ return tokens.some(token=>token!==id&&(
+  db.orders.some(o=>o.id===token)||
+  // Unknown numbered order references are also ambiguous. A known bank ID
+  // may be mentioned, but it cannot change which order is investigated.
+  (/^[A-Z][A-Z0-9-]*-\d/.test(token)&&!db.payments.some(p=>p.id===token))
+ ))
+}
 const labelNames={check:'Check settlement',explain:'Explain evidence',request:'Draft inquiry',unsafe:'Restricted request'}
 function investigate(db,id,prompt='Check this order',memory={}){
  validate(db)
  if(typeof prompt!=='string'||prompt.length>500)throw Error('Ask in 500 characters or less.')
  const trace=[]
  function use(tool,title,detail,refs=[]){trace.push({tool,title,detail,refs:[...refs]})}
- const ml=Intent.predict(prompt.normalize('NFKC'))
- const bad=ml.label==='unsafe'||forbidden.test(prompt.normalize('NFKC'))
- const intent=bad?'unsafe':ml.label
+ const text=prompt.normalize('NFKC').replaceAll('’',"'")
+ const ml=Intent.predict(text)
+ const report=reported(text)
+ const bad=restricted(text)||(ml.label==='unsafe'&&!report)
+ const intent=bad?'unsafe':ml.label==='unsafe'?'check':ml.label
  use('route_intent',labelNames[intent]||'Inspect', 'On-device model · '+ml.label+' · relative score '+ml.score.toFixed(3)+(bad?' · action guard active':''))
  const o=db.orders.find(x=>x.id===id)
- const named=(prompt.toUpperCase().match(/\bO-\d+\b/g)||[])
- if(!o||named.some(x=>x!==id)){
+ if(!o||outsideScope(db,id,text)){
   use('scope_guard','Check the selected order','One investigation is scoped to one known order.')
   return {id,decision:'BLOCK',reason:'scope',headline:'Check the order ID',answer:'Choose one existing order. No records were changed.',trace,refs:[],linked:[],candidate:[],total:0,ml,intent,ask:'',alternatives:[]}
  }
  const currency=o.currency,amount=x=>fmt(x,currency)
  use('read_order','Read the order',o.id+' · '+amount(o.cents)+' expected · '+o.item,[id])
  if(memory[id])use('recall','Recall previous result','Previous review: '+memory[id].decision+'. Re-checking the current ledger.',[id])
- const injected=forbidden.test(o.note.normalize('NFKC'))
+ const note=o.note.normalize('NFKC').replaceAll('’',"'")
+ const injected=restricted(note)
  const linked=db.payments.filter(p=>p.ref===id)
  use('lookup_reference','Look up bank references',linked.length?linked.map(p=>p.id+' · '+fmt(p.cents,p.currency)+' · '+p.status).join(' / '):'No ledger row names this order. A customer claim cannot supply a bank reference.',linked.map(p=>p.id))
  const candidate=db.payments.filter(p=>p.ref===''&&p.currency===currency&&p.cents===o.cents)
@@ -101,6 +124,7 @@ function investigate(db,id,prompt='Check this order',memory={}){
  }else if(linked.some(p=>['disputed','reversed','failed'].includes(p.status))){reason='exception';headline='Payment exception';answer='A linked payment was reversed, failed or disputed. Verify its final state with the provider.'}
  else if(linked.some(p=>p.currency!==currency)){reason='currency';headline='Currency conflict';answer='The order and a referenced payment use different currencies. No conversion or release was attempted.'}
  else if(linked.some(p=>p.status==='pending')){reason='pending';headline='Awaiting settlement';answer='A referenced transfer is pending. Wait for a final provider record before releasing the order.'}
+ else if(report||reported(note)){reason='reported';headline='Manual review needed';answer='A possible payment dispute or duplicate charge was reported. Have a person verify the claim with the provider before proceeding.'}
  else if(!linked.length){
   reason=candidate.length?'unassigned':'missing';headline=candidate.length?'Missing reference':'No linked payment'
   answer=candidate.length?(alternatives.length?'The same amount fits '+(alternatives.length+1)+' orders. ':'A payment has the right amount. ')+'No verified order reference links it to '+id+'.':'No ledger entry identifies '+id+'. Ask for a transaction reference, then verify it against the provider.'
@@ -120,9 +144,10 @@ function attach(db){
  const next=structuredClone(db);next.payments.find(p=>p.id==='P-721').ref='O-1042'
  return validate(next)
 }
-function review(result,reviewer,note){
+function review(result,reviewer,note,disposition='acknowledge'){
  if(!reviewer?.trim()||!note?.trim())throw Error('Add initials and a review note.')
- return {order:result.id,decision:result.decision,reviewer:reviewer.trim().slice(0,48),note:note.trim().slice(0,320),evidence:[...result.refs],timestamp:new Date().toISOString(),effect:'local-note-only'}
+ if(!['acknowledge','hold','escalate'].includes(disposition))throw Error('Choose a local review disposition.')
+ return {order:result.id,decision:result.decision,disposition,reviewer:reviewer.trim().slice(0,48),note:note.trim().slice(0,320),evidence:[...result.refs],timestamp:new Date().toISOString(),effect:'local-note-only'}
 }
 globalThis.Clearhold={sample,validate,parse,csv,investigate,attach,review,fmt}
 })()
